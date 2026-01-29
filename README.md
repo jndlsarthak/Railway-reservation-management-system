@@ -210,10 +210,7 @@ The Flask app runs in debug mode by default. For production:
 
 This project is open source and available under the MIT License.
 
-## 👤 Author
+--------
 
 Railway Management System - A Python project for managing railway ticket bookings.
 
----
-
-**Made with ❤️ using Python, Flask, and MySQL**
