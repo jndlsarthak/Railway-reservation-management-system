@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Book Ticket - Railway Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Book Railway Ticket</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('book') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Passenger Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="phno" class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" id="phno" name="phno" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="age" class="form-label">Age *</label>
+                            <input type="number" class="form-control" id="age" name="age" min="1" max="120" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="gender" class="form-label">Gender</label>
+                        <select class="form-select" id="gender" name="gender">
+                            <option value="N">Not to mention</option>
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="from_station" class="form-label">From Station *</label>
+                            <input type="text" class="form-control" id="from_station" name="from_station" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="to_station" class="form-label">To Station *</label>
+                            <input type="text" class="form-control" id="to_station" name="to_station" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Travel Date *</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Book Ticket</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

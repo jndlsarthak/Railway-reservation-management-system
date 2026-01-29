@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Railway Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="jumbotron bg-light p-5 rounded text-center">
+            <h1 class="display-4">🚂 Welcome to Railway Management System</h1>
+            <p class="lead">Book, manage, and track your railway tickets with ease.</p>
+            <hr class="my-4">
+            <p>Get started by creating an account or logging in to your existing account.</p>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                <a class="btn btn-primary btn-lg" href="{{ url_for('signup_route') }}" role="button">Sign Up</a>
+                <a class="btn btn-outline-primary btn-lg" href="{{ url_for('login_route') }}" role="button">Login</a>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">🎫 Book Tickets</h3>
+                        <p class="card-text">Easily book railway tickets for your journey.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">🔍 Check Status</h3>
+                        <p class="card-text">View and check the status of your booked tickets.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h3 class="card-title">❌ Cancel Tickets</h3>
+                        <p class="card-text">Cancel your tickets anytime with just a click.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Ticket Details - Railway Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Ticket Details</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Ticket ID:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        #{{ ticket.ticket_id }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Passenger Name:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.name }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Phone Number:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.phno }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Age:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.age }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Gender:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.gender }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>From Station:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.from_station }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>To Station:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.to_station }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Travel Date:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.date }}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Booked On:</strong>
+                    </div>
+                    <div class="col-md-6">
+                        {{ ticket.created_at }}
+                    </div>
+                </div>
+                <hr>
+                <div class="d-grid gap-2 d-md-flex">
+                    <a href="{{ url_for('tickets') }}" class="btn btn-secondary">Back to Tickets</a>
+                    <form method="POST" action="{{ url_for('cancel', ticket_id=ticket.ticket_id) }}" onsubmit="return confirm('Are you sure you want to cancel this ticket?');">
+                        <button type="submit" class="btn btn-danger">Cancel Ticket</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

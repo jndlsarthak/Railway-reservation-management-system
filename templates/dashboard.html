@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Railway Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Welcome, {{ user_data.fname }}!</h2>
+        <p class="text-muted">Manage your railway tickets from here.</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">🎫 Book Ticket</h5>
+                <p class="card-text">Book a new railway ticket</p>
+                <a href="{{ url_for('book') }}" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">📋 My Tickets</h5>
+                <p class="card-text">View all your tickets</p>
+                <a href="{{ url_for('tickets') }}" class="btn btn-primary">View Tickets</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">👤 Account</h5>
+                <p class="card-text">Manage your account</p>
+                <a href="{{ url_for('account') }}" class="btn btn-primary">View Account</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if tickets %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <h3>Recent Tickets</h3>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Passenger Name</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ticket in tickets[:5] %}
+                    <tr>
+                        <td>{{ ticket.ticket_id }}</td>
+                        <td>{{ ticket.name }}</td>
+                        <td>{{ ticket.from_station }}</td>
+                        <td>{{ ticket.to_station }}</td>
+                        <td>{{ ticket.date }}</td>
+                        <td>
+                            <a href="{{ url_for('ticket_detail', ticket_id=ticket.ticket_id) }}" class="btn btn-sm btn-info">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if tickets|length > 5 %}
+        <a href="{{ url_for('tickets') }}" class="btn btn-outline-primary">View All Tickets</a>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <h5>No tickets yet!</h5>
+            <p>Start by booking your first ticket.</p>
+            <a href="{{ url_for('book') }}" class="btn btn-primary">Book Ticket</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
